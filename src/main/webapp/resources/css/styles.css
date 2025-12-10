@@ -115,3 +115,346 @@ body {
     justify-content: space-between;
     width: 700px;
 }
+.table-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.cars-table {
+    width: 80%;
+    border-collapse: collapse;
+    background: #222;
+    color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.cars-table th {
+    background: #3498db;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+}
+
+.cars-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* co drugi wiersz */
+.cars-table tr:nth-child(odd) {
+    background: #1e1e1e;
+}
+
+.cars-table tr:nth-child(even) {
+    background: #2b2b2b;
+}
+
+/* edycja wiersza */
+.cars-table tr:hover {
+    background: #333;
+}
+
+/* input w trybie edycji */
+.cars-table input[type="text"] {
+    width: 90%;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #3498db;
+    background: #111;
+    color: white;
+}
+.login-card {
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    background: #222;
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+    text-align: left;
+}
+
+.login-title {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.login-input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #3498db;
+    background: #111;
+    color: white;
+    font-size: 14px;
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 6px rgba(52,152,219,0.4);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.login-btn:hover {
+    background: var(--accent-strong);
+}
+
+.center {
+    text-align: center;
+}
+.welcome-card {
+    width: 500px;
+    margin: 80px auto;
+    padding: 30px;
+    background: #222;
+    border-radius: 14px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.welcome-title {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--accent);
+}
+
+.welcome-text {
+    font-size: 18px;
+    color: #ddd;
+    margin-bottom: 15px;
+}
+.users-table {
+    width: 850px;              /* szerokość tabeli */
+    border-collapse: collapse;
+    background: linear-gradient(180deg, #222, #1b1b1b);
+    color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    margin: 20px auto;
+}
+
+/* nagłówki */
+.users-table th, .users-table .ui-column-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* wiersze i komórki */
+.users-table td, .users-table td > * {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+}
+
+/* co drugi wiersz - delikatny kontrast */
+.users-table tr:nth-child(odd) {
+    background: #1e1e1e;
+}
+.users-table tr:nth-child(even) {
+    background: #262626;
+}
+
+/* wrapper centrujący (jeśli jeszcze nie ma) */
+.table-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+/* kolumna nagłówka z sortem */
+.col-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sort-buttons {
+    display: inline-flex;
+    gap: 6px;
+}
+
+/* inputy edycji wyglądają schludnie */
+.cell-input {
+    width: 92%;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(52,152,219,0.18);
+    background: #111;
+    color: #fff;
+}
+
+/* --- Operacje: przyciski pionowo (z boku) --- */
+.operation-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* małe ikonowe przyciski */
+.btn-icon {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width: 36px;
+    height: 30px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+    font-weight: 600;
+}
+
+/* hover/active */
+.btn-icon:hover { transform: translateY(-2px); background: rgba(255,255,255,0.06); }
+
+/* add / delete variations */
+.btn-add {
+    background: rgba(46,204,113,0.12);
+    color: #2ecc71;
+}
+.btn-add:hover { background: rgba(46,204,113,0.18); }
+
+.btn-delete {
+    background: rgba(231,76,60,0.10);
+    color: #ff6b6b;
+}
+.btn-delete:hover { background: rgba(231,76,60,0.18); }
+
+/* small variant for sort buttons */
+.btn-icon.small {
+    width: 28px;
+    height: 26px;
+    font-size: 12px;
+    padding: 0;
+}
+
+/* messages & actions row */
+.actions-row {
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:12px;
+}
+.logout-card {
+    width: 420px;
+    margin: 80px auto;
+    padding: 26px;
+    background: linear-gradient(180deg, #212121, #191919);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.65);
+    text-align: center;
+}
+
+.logout-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.logout-title {
+    color: var(--accent);
+    font-size: 22px;
+    margin: 6px 0 10px 0;
+}
+
+.logout-text {
+    color: #d0d0d0;
+    font-size: 15px;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+/* akcje / przyciski */
+.logout-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* drobna poprawka: link jako przycisk (jeśli użyjesz styleClass="link") */
+.logout-card .link {
+    padding: 10px 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    text-decoration: none;
+}
+
+/* alternatywa: jeśli chcesz bardziej "wyrazisty" przycisk */
+.logout-card .logout-button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.error-card {
+    width: 420px;
+    margin: 80px auto;
+    padding: 28px;
+    background: linear-gradient(180deg, #2b1c1c, #1a0f0f);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 46px;
+    margin-bottom: 8px;
+}
+
+.error-title {
+    font-size: 24px;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+}
+
+.error-text {
+    font-size: 16px;
+    color: #e0e0e0;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.error-card .link {
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}

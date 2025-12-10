@@ -16,9 +16,11 @@ public class CarJSFManagedBeanSession implements Serializable {
 
     public CarJSFManagedBeanSession() {
         carsList = new ArrayList<>();
-        carsList.add(new Car(1, "Mitsubishi", "Lancer", 2009, false));
-        carsList.add(new Car(2, "Peugeot", "307", 2004, false));
-        carsList.add(new Car(3, "Ford", "Mondeo", 2008, false));
+        carsList.add(new Car(1, "Toyota", "Supra", 2019, false));
+        carsList.add(new Car(2, "Honda", "Civic Type-R", 2021, false));
+        carsList.add(new Car(3, "BMW", "M3", 2018, false));
+        carsList.add(new Car(4, "Audi", "RS6", 2020, false));
+        carsList.add(new Car(5, "Nissan", "GT-R", 2017, false));
     }
 
     public List<Car> getCarsList() {
@@ -62,9 +64,11 @@ public class CarJSFManagedBeanSession implements Serializable {
 
     public String refreshData() {
         carsList.clear();
-        carsList.add(new Car(1, "Mitsubishi", "Lancer", 2009, false));
-        carsList.add(new Car(2, "Peugeot", "307", 2004, false));
-        carsList.add(new Car(3, "Ford", "Mondeo", 2008, false));
+        carsList.add(new Car(1, "Toyota", "Supra", 2019, false));
+        carsList.add(new Car(2, "Honda", "Civic Type-R", 2021, false));
+        carsList.add(new Car(3, "BMW", "M3", 2018, false));
+        carsList.add(new Car(4, "Audi", "RS6", 2020, false));
+        carsList.add(new Car(5, "Nissan", "GT-R", 2017, false));
         for (Car car : carsList) {
             car.setEdited(false);
         }

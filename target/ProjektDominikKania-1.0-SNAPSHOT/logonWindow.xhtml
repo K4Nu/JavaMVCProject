@@ -1,30 +1,49 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
-    <h:head>
-        <title>Logon</title>
-        <h:outputStylesheet library="css" name="styles.css" />
-    </h:head>
-    <h:body>
-        <h:form p:method="post" p:action="j_security_check">
-            <table align="center">
-                <tr>
-                    <td>#{msgs.username}</td>
-                    <td><h:inputText p:name="j_username" id="j_username" value="" size="20"/></td>
-                </tr>
-                <tr>
-                    <td>#{msgs.password}</td>
-                    <td><h:inputText p:name="j_password" id="j_password" value="" size="20"/></td>
-                </tr>
-                <tr>
-                    <td>
-                        <input type="submit" value="#{msgs.logon}" size="20"/>
-                    </td>
-                </tr>
-            </table>
-        </h:form>
-    </h:body>
-</html>
 
+<h:head>
+    <title>Logowanie</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+
+<h:body>
+
+<div class="container">
+
+    <div class="login-card">
+
+        <h2 class="login-title">🔐 Logowanie</h2>
+
+        <h:form p:method="post" p:action="j_security_check">
+
+            <div class="form-group">
+                <label for="j_username">#{msgs.username}</label>
+                <h:inputText p:name="j_username"
+                             id="j_username"
+                             styleClass="login-input"/>
+            </div>
+
+            <div class="form-group">
+                <label for="j_password">#{msgs.password}</label>
+                <h:inputSecret p:name="j_password"
+                               id="j_password"
+                               styleClass="login-input"/>
+            </div>
+
+            <div class="form-group center">
+                <input type="submit" value="#{msgs.logon}" class="login-btn"/>
+            </div>
+
+        </h:form>
+
+    </div>
+
+</div>
+
+</h:body>
+</html>

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Samochody</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+
+<h:body>
+
+<div class="container">
+
+<h:form>
+
+    <div class="table-wrapper">
+
+        <h:dataTable value="#{carJSFManagedBeanSession.carsList}"
+                     var="car"
+                     styleClass="cars-table">
+
+            <!-- ID -->
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                <h:outputText value="#{car.id}"/>
+            </h:column>
+
+            <!-- Marka -->
+            <h:column>
+                <f:facet name="header">Marka</f:facet>
+                <h:inputText value="#{car.make}" rendered="#{car.edited}"/>
+                <h:outputText value="#{car.make}" rendered="#{not car.edited}"/>
+            </h:column>
+
+            <!-- Model -->
+            <h:column>
+                <f:facet name="header">Model</f:facet>
+                <h:inputText value="#{car.model}" rendered="#{car.edited}"/>
+                <h:outputText value="#{car.model}" rendered="#{not car.edited}"/>
+            </h:column>
+
+            <!-- Rok -->
+            <h:column>
+                <f:facet name="header">Rok</f:facet>
+                <h:inputText value="#{car.year}" rendered="#{car.edited}"/>
+                <h:outputText value="#{car.year}" rendered="#{not car.edited}"/>
+            </h:column>
+
+            <!-- Operacje -->
+            <h:column>
+                <f:facet name="header">Operacje</f:facet>
+
+                <h:selectBooleanCheckbox value="#{car.edited}" onclick="submit()"/>
+
+                <h:commandButton value="Wstaw"
+                                 styleClass="link"
+                                 action="#{carJSFManagedBeanSession.addRow(car)}"/>
+
+                <h:commandButton value="Usuń"
+                                 styleClass="logout-button"
+                                 action="#{carJSFManagedBeanSession.delRow(car)}"/>
+
+                <h:commandButton value="Modyfikuj"
+                                 styleClass="link"
+                                 action="#{carJSFManagedBeanSession.modifyRow(car)}"/>
+
+            </h:column>
+
+        </h:dataTable>
+
+    </div>
+
+    <br/>
+
+    <h:commandButton value="Odczyt danych" styleClass="link"
+                     action="#{carJSFManagedBeanSession.refreshData()}"/>
+    <h:commandButton value="Zapis danych" styleClass="link"
+                     action="#{carJSFManagedBeanSession.saveData()}"/>
+
+    <h:button outcome="/views/index.xhtml" value="Wróć do strony głównej" styleClass="link"/>
+
+</h:form>
+
+</div>
+
+</h:body>
+</html>

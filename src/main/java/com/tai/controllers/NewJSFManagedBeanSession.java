@@ -24,7 +24,7 @@ import javax.faces.application.FacesMessage;
 @SessionScoped
 public class NewJSFManagedBeanSession implements Serializable {
 
-    @PersistenceContext(name="ProjektTAIKusztalWojciechPU")
+    @PersistenceContext(name="ProjektDominikKania")
     private EntityManager em;
     @Resource
     private UserTransaction utx;
@@ -39,7 +39,7 @@ public class NewJSFManagedBeanSession implements Serializable {
     
     @PostConstruct
     public void refreshData() {
-        EntityManagerFactory emf=Persistence.createEntityManagerFactory("ProjektTAIKusztalWojciechPU");
+        EntityManagerFactory emf=Persistence.createEntityManagerFactory("ProjektDominikKania");
         TUzytkownikJpaController daneDao = new TUzytkownikJpaController(utx,emf);
         java.util.List<TUzytkownik> uzytkownikToListLokal = daneDao.findTUzytkownikEntities();
         if (uzytkownikToListLokal != null) {

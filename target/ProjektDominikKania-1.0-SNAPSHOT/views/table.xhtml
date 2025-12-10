@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+    <title>Tabelka</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body>
+<div class="container">
+
+    <h:form>
+
+        <!-- wrapper centrujący tabelę -->
+        <div class="table-wrapper">
+
+            <!-- tabela z klasą users-table -->
+            <h:dataTable value="#{newJSFManagedBeanSession.userToList}"
+                         var="userToList"
+                         styleClass="users-table"
+                         rowClasses="oddRow,evenRow"
+                         captionClass="warningMessage"
+                         footerClass="errorMessage">
+
+                <!-- Identyfikator -->
+                <h:column>
+                    <f:facet name="header">Id</f:facet>
+                    <h:outputText value="#{userToList.id}"/>
+                </h:column>
+
+                <!-- Nazwisko (z przyciskami sortowania w nagłówku) -->
+                <h:column>
+                    <f:facet name="header">
+                        <div class="col-header">
+                            <span>Nazwisko</span>
+                            <span class="sort-buttons">
+                                <h:commandButton id="sortDown" value="▾" styleClass="btn-icon small">
+                                    <f:ajax listener="#{newJSFManagedBeanSession.sortAsc}" render="@form"/>
+                                </h:commandButton>
+                                <h:commandButton id="sortUp" value="▴" styleClass="btn-icon small">
+                                    <f:ajax listener="#{newJSFManagedBeanSession.sortDesc}" render="@form"/>
+                                </h:commandButton>
+                            </span>
+                        </div>
+                    </f:facet>
+
+                    <h:inputText value="#{userToList.nazwisko}" rendered="#{userToList.edited}" styleClass="cell-input"/>
+                    <h:outputText value="#{userToList.nazwisko}" rendered="#{not userToList.edited}"/>
+                </h:column>
+
+                <!-- Imię -->
+                <h:column>
+                    <f:facet name="header">Imię</f:facet>
+                    <h:inputText value="#{userToList.imie}" rendered="#{userToList.edited}" styleClass="cell-input"/>
+                    <h:outputText value="#{userToList.imie}" rendered="#{not userToList.edited}"/>
+                </h:column>
+
+                <!-- Kolumna operacji - przyciski pionowo -->
+                <h:column>
+                    <f:facet name="header">Operacje</f:facet>
+
+                    <div class="operation-buttons">
+                        <!-- checkbox edytuj -->
+                        <h:selectBooleanCheckbox id="editCheckBox" value="#{userToList.edited}" >
+                            <f:ajax listener="#{newJSFManagedBeanSession.visibleChange(userToList)}"
+                                    execute="@this" render="@form" />
+                        </h:selectBooleanCheckbox>
+
+                        <!-- wstaw -->
+                        <h:commandButton id="addRow" value="+"
+                                         styleClass="btn-icon btn-add" >
+                            <f:ajax listener="#{newJSFManagedBeanSession.addRow(userToList)}" execute="@form" render="@form"/>
+                        </h:commandButton>
+
+                        <!-- usuń -->
+                        <h:commandButton id="deleteRow" value="–"
+                                         styleClass="btn-icon btn-delete" >
+                            <f:ajax listener="#{newJSFManagedBeanSession.deleteRow(userToList)}" execute="@form" render="@form"/>
+                        </h:commandButton>
+                    </div>
+
+                </h:column>
+
+            </h:dataTable>
+
+        </div>
+
+        <br/>
+
+        <h:messages style="color:#ff6b6b"/>
+
+        <div class="actions-row">
+            <h:commandButton value="Odśwież dane" styleClass="link" action="#{newJSFManagedBeanSession.refreshData()}"/>
+            <h:button outcome="/views/index.xhtml" value="Wróć do strony głównej" styleClass="link"/>
+        </div>
+
+    </h:form>
+
+</div>
+</h:body>
+</html>
