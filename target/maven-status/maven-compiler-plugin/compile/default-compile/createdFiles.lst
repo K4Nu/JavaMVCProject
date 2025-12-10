@@ -1,0 +1,17 @@
+com\tai\controllers\ApplicationController.class
+com\tai\to\UserTO.class
+com\tai\controllers\CarJSFManagedBeanSession.class
+com\tai\dao\exceptions\PreexistingEntityException.class
+com\tai\filters\CacheFilter.class
+com\tai\controllers\ApplicationControllerXML.class
+com\tai\dao\exceptions\IllegalOrphanException.class
+com\tai\data\Car.class
+com\tai\controllers\NewJSFManagedBeanSession$2.class
+com\tai\controllers\NewJSFManagedBeanSession$1.class
+com\tai\dao\exceptions\NonexistentEntityException.class
+com\tai\controllers\NewJSFManagedBeanSession.class
+com\tai\entity\TUzytkownik.class
+com\tai\entity\TUzytkownik_.class
+com\tai\dao\exceptions\RollbackFailureException.class
+com\tai\controllers\SessionController.class
+com\tai\dao\TUzytkownikJpaController.class
