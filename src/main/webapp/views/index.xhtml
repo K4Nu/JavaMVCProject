@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Panel główny</title>
+        <h:outputStylesheet library="css" name="styles.css" />
+    </h:head>
+    <h:body>
+        <div class="info-container">
+            <h:outputText value="Autor projektu: #{applicationControllerXML.student}" />
+            <br/>
+            <h:outputText value="Rok: #{applicationController.applicationVersion}"/>
+            <br/>
+        </div>
+
+        <div class="link-container">
+            
+            <h:link outcome="messages" class="link">Metoda statyczna</h:link><br></br>
+            <h:link outcome="messagesAlias" class="link">Metoda statyczna przez alias z reguły nawigacji</h:link><br></br>
+            <h:link outcome="#{sessionController.getNextViewAlias()}" class="link">Metoda dynamiczna przez metodę</h:link><br></br>  
+            <h:link outcome="/table.xhtml" class="link">Tabelka - DAO, TO</h:link><br></br>  
+            <h:link outcome="/table2.xhtml" class="link">Tabelka</h:link>    
+                    <h:form>
+            <h:commandButton styleClass="logout-button" value="Wyloguj" action="#{sessionController.logout}" />
+        </h:form>
+        </div>
+    </h:body>
+</html>
+
+
