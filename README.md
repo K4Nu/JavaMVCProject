@@ -1,4 +1,4 @@
-# ProjektDominikKania
+# JavaMVC
 
 A Java EE 7 web application built with JSF and PrimeFaces, running on Apache Tomcat. The app provides a login-protected interface for managing user and car data, backed by a Microsoft SQL Server database.
 
